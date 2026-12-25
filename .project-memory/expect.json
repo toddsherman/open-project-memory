@@ -32,6 +32,36 @@
       "source": "knowledge/codex-results.json",
       "pointer": "/tests/wrongTies/galleryMismatches",
       "contains": "misplaced {value} cards"
+    },
+    {
+      "target": "knowledge/public-projects.md",
+      "source": "knowledge/public-projects.json",
+      "pointer": "/summary/independent_sessions",
+      "contains": "{value} independent sessions"
+    },
+    {
+      "target": "knowledge/public-projects.md",
+      "source": "knowledge/public-projects.json",
+      "pointer": "/summary/writer_snapshots",
+      "contains": "all {value} writer snapshots"
+    },
+    {
+      "target": "knowledge/public-projects.md",
+      "source": "knowledge/public-projects.json",
+      "pointer": "/summary/measurements",
+      "contains": "all {value} measurements"
+    },
+    {
+      "target": "knowledge/public-projects.md",
+      "source": "knowledge/public-projects.json",
+      "pointer": "/summary/unknown",
+      "contains": "{value} unknown values"
+    },
+    {
+      "target": "knowledge/public-projects.md",
+      "source": "knowledge/public-projects.json",
+      "pointer": "/summary/injected_faults",
+      "contains": "All {value} cases passed"
     }
   ]
 }

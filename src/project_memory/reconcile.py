@@ -125,20 +125,102 @@ def assertions(bundle, path=None):
             yield f"check {i}: {target} contradicts an exclusion"
 
 
-def next_action(road):
-    """Extract the first prioritized task, independent of list numbering and link paths."""
+# Some existing projects organize tasks under headings instead of repeating a label.
+# Preserve the author's wording and order. These are groups, not inferred approvals.
+GROUP = re.compile(
+    r"^(high|medium|low|now|next|later)(?: priority)?(?:\s*[:—–-].*)?$", re.IGNORECASE
+)
+INACTIVE = re.compile(
+    r"^(?:not planned|out of scope|done|completed|shipped|what works(?: now)?|"
+    r"current (?:state|status)|history)(?:\s*[:—–-].*)?$",
+    re.IGNORECASE,
+)
+LABEL = re.compile(r"^(?:next\s+)?\[?(?:high|medium|low)\b", re.IGNORECASE)
+SUFFIX = re.compile(r"(?:\bpriority\s*[:—–-]?\s*|[([])(?:high|medium|low)\b", re.IGNORECASE)
+BULLET = re.compile(r"^\s*(?:[-+*]|\d+[.)])\s+")
+
+
+def roadmap_lines(road):
+    """Yield (line number, raw line, cleaned task, priority, needs priority).
+
+    Only the first list level introduces tasks. Track heading scope, including
+    subsections, without treating examples, checked items or exclusions as work.
+    """
+    tokens = road.tokens()
+    headings = {}
+    items = set()
+    for i, t in enumerate(tokens):
+        if t.type == "heading_open" and t.level == 0:
+            title = tokens[i + 1].content.strip().strip("*")
+            headings[t.map[0]] = (int(t.tag[1]), title)
+        elif t.type == "list_item_open" and t.level == 1:
+            items.add(t.map[0])
+    # A lone “Next” heading often just introduces an unprioritized list.
+    timeline = any(
+        GROUP.fullmatch(title) and title.lower().startswith(("now", "later"))
+        for _, title in headings.values()
+    )
     protected = road.protected()
+    scope = {}
     for n, line in enumerate(road.body.splitlines()):
-        if n in protected:
+        if n in headings:
+            level, title = headings[n]
+            scope = {k: v for k, v in scope.items() if k < level}
+            if INACTIVE.fullmatch(title):
+                scope[level] = None
+            elif (match := GROUP.fullmatch(title)) and (timeline or match[1].lower() != "next"):
+                scope[level] = match[1]
             continue
-        clean = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", line).replace("*", "")
-        clean = re.sub(r"^\s*(?:[-+]|\d+[.)])?\s*(?:\[[ xX]\]\s*)?", "", clean)
-        if re.match(r"(?i)^(?:next\s+)?\[?(?:high|medium|low)\b", clean) or (
-            re.match(r"^\s*(?:[-+*]|\d+[.)])\s+", line)
-            and re.search(r"(?i)\b(high|medium|low)\b", clean)
-        ):
-            return " ".join(clean.split())
-    return ""
+        if n in protected or not line.strip():
+            continue
+        group = scope[max(scope)] if scope else ""
+        raw = BULLET.sub("", line, count=1).strip()
+        if re.match(r"^\[[xX]\]\s", raw):
+            continue
+        raw = re.sub(r"^\[ \]\s+", "", raw)
+        clean = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", raw).replace("*", "")
+        clean = " ".join(clean.split())
+        if None in scope.values():
+            # Keep checking evidence for past claims even outside the task list.
+            if re.match(
+                r"^(verified|tested|deployed|released|passed|implemented)\b", clean, re.IGNORECASE
+            ):
+                yield n + 1, line, clean, "", False
+            continue
+        priority = ""
+        if LABEL.match(clean) or (n in items and SUFFIX.search(clean)):
+            priority = clean
+        elif n in items and group:
+            priority = f"{group} — {clean}"
+        yield n + 1, line, clean, priority, n in items and not priority
+
+
+def next_action(road):
+    """Use the same interpretation of task order for checks and stored priorities."""
+    return next((priority for _, _, _, priority, _ in roadmap_lines(road) if priority), "")
+
+
+def has_recommendation(text):
+    """Accept a labeled recommendation or a concrete imperative after a question."""
+    _, mark, advice = text.rpartition("?")
+    # A question like “Which would you recommend?” supplies no advice.
+    if re.search(
+        r"\b(?:recommend\w*|suggest\w*|propos\w*|prefer\w*)\b\s*[:.—–-]?\s*\w",
+        advice,
+        re.IGNORECASE,
+    ) and not re.search(r"\bno recommendation\b", advice, re.IGNORECASE):
+        return True
+    if not mark:
+        return False
+    advice = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", advice).strip()
+    return bool(
+        re.match(
+            r"^(?:For [RDQ]\d+,\s+)?(?:compare|start with|validate|check|confirm|"
+            r"defer|wait for|use|keep|test|verify|try)\s+\S",
+            advice,
+            re.IGNORECASE,
+        )
+    )
 
 
 def next_fingerprint(road):
@@ -161,9 +243,7 @@ def consistency(bundle):
             txt,
         ):
             yield f"{ident}: remove the answered question and link its outcome"
-        elif not re.search(
-            r"\b(recommend\w*|suggest\w*|propos\w*|prefer\w*)\b", txt, re.IGNORECASE
-        ):
+        elif not has_recommendation(txt):
             yield f"{ident}: include an explicit recommendation"
     road = bundle.documents[bundle.paths["roadmap"]]
     if any(i.startswith("Q") for i in bundle.entries):
@@ -173,11 +253,7 @@ def consistency(bundle):
             questions.body,
         ):
             yield "Remove the empty-state message from the open questions file."
-    protected = road.protected()
-    for n, line in enumerate(road.body.splitlines(), 1):
-        if n - 1 in protected:
-            continue
-        clean = re.sub(r"\[([^]]*)\]\([^)]+\)", r"\1", line).replace("*", "")
+    for n, line, clean, _, needs_priority in roadmap_lines(road):
         work = re.sub(
             r"^\s*(?:[-+]|\d+[.)])?\s*(?:\[?(?:high|medium|low)(?: priority)?\]?\s*[:.—–-]?)?\s*",
             "",
@@ -190,9 +266,7 @@ def consistency(bundle):
             re.IGNORECASE,
         ):
             yield f"{road.path}:{n}: an open question cannot authorize work. Schedule a decision or resolve it first."
-        if re.match(r"^\s*(?:[-+]|\d+[.)])\s+", clean) and not re.search(
-            r"\b(high|medium|low)\b", clean, re.IGNORECASE
-        ):
+        if needs_priority:
             yield f"{road.path}:{n}: give this roadmap item a priority"
         if re.match(
             r"^(?:verified|tested|deployed|released|passed|implemented)\b", work, re.IGNORECASE

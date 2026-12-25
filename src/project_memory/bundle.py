@@ -233,9 +233,9 @@ class Bundle:
         next_state["next"] = top
         if not fix and (
             not self.previous
-            or any(self.previous.get(k) != next_state[k] for k in ("high", "active"))
+            or any(self.previous.get(k) != next_state[k] for k in ("high", "active", "next"))
         ):
-            self.errors.append("Unrecorded ID changes. Run finish.")
+            self.errors.append("Unrecorded ID or priority changes. Run finish.")
         self.structure()
         if review:
             self.errors.extend(consistency(self))

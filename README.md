@@ -68,6 +68,10 @@ All commands accept a project directory and `--json`. Write commands accept `--d
 - Keep `.project-memory/state.json` with the Markdown. It contains active IDs, the highest numbers issued and a fingerprint of the first prioritized task. Each numbered file also carries `x-opm-last-issued-id`. To import older retired IDs, set that field before initialization. The tool cannot infer a deleted ID that left no record. Record retirements before allocating new items. An ID reused within a single unsaved edit can look like an ordinary revision.
 - Give the next tasks an explicit High, Medium or Low priority in order. Use one task per line, such as `1. High — Verify Reset in a browser.` If the first task changes, review why. Run `project-memory finish --accept-next` only after completion, deliberate rewording or an authorized change. Supplied evidence checks still apply.
 
+The checker also understands priority sections in existing roadmaps. Tasks can sit under High, Medium or Low, or under Now, Next and Later. It preserves their order and wording. A lone Next heading still needs priorities on the tasks beneath it. Checked items and sections such as Not planned and Out of scope stay out of the queue. After upgrading, run `project-memory finish --dry-run` and review the first task before recording a newly recognized priority with `project-memory finish`.
+
+An explicit recommendation is easiest to read. For legacy questions the checker also recognizes some direct answers, such as “When is a larger team useful? Compare the same task with two team sizes.” A question asking what someone recommends still needs an answer.
+
 ### Compare statements with evidence
 
 The CLI checks for exact duplicates, completed questions left open, missing recommendations, action items tied to unanswered questions, priority changes and some unsupported completion claims. Those rules catch common patterns. Arbitrary prose and external events still require judgment.
@@ -99,6 +103,10 @@ Targets are an ID, an exact managed document path, `roadmap:first` or `knowledge
 The validator covers the managed documents, their local links and ordinary heading fragments. It is not a full OKF validator for every Markdown file in a repository. Use relative links and conventional anchors. Symlinks and paths escaping the project are rejected. Links to remote pages are left alone.
 
 On ambiguous files, broken links or unsupported data, correct the source and rerun. The tool checks for concurrent edits, writes via per-file replacements and attempts rollback on write errors. It does not undo direct changes another editor already made. Review conflicted branches and restore the ledger from version control if damaged.
+
+## Testing on existing projects
+
+I tried the workflow on [ten more public projects](knowledge/public-projects.md). The first release could set up all ten, but its consistency checks rejected three. In one case it asked me to prioritize six things I had explicitly put under “Not planned.” The updated checker accepts all ten and catches the eight deliberately introduced errors in each. The report includes pinned commits, handoff results, limitations and a [repeatable local test](scripts/check_public.py).
 
 ## Development
 

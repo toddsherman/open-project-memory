@@ -2,7 +2,7 @@
 type: Project Decisions
 title: Open Project Memory decisions
 description: How the instructions connect the four core files with OKF.
-x-opm-last-issued-id: D9
+x-opm-last-issued-id: D10
 ---
 
 # Decisions
@@ -42,3 +42,7 @@ The AI chose to compare a fingerprint of the first prioritized roadmap item acro
 ## D9
 
 For [R9](requirements.md#r9), the AI chose the repository name open-project-memory to match the project title. Link the guide to the actual records and the independent handoff experiment so readers can inspect the evidence. A second example project would need separate updates.
+
+## D10
+
+For [R10](requirements.md#r10), the AI chose pinned public snapshots in disposable directories. Compare the released command with the revised command on the same commits, leaving the ten original repositories unchanged. A sweep of the live checkouts would mix private changes into the test. See the [ten-project evaluation](knowledge/public-projects.md).

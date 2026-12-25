@@ -1,0 +1,194 @@
+{
+  "projects": {
+    "agent-ledger": {
+      "commit": "f1f478a40484a3173746e35bb284719c29b5a6f8",
+      "bytes": 9360,
+      "headings": 7,
+      "baseline_reconcile": true,
+      "revised_reconcile": true,
+      "guide_title": "Review a session offline",
+      "question_id": "Q2",
+      "reader_counts": [
+        9360,
+        7
+      ],
+      "without_note": [
+        "unknown",
+        "unknown"
+      ],
+      "evidence_note": "readme-measurements.md"
+    },
+    "bookshelf": {
+      "commit": "119b7f8d83e50b550d9f734807ff87a33f2db4f4",
+      "bytes": 5464,
+      "headings": 8,
+      "baseline_reconcile": true,
+      "revised_reconcile": true,
+      "guide_title": "Rate a book offline",
+      "question_id": "Q2",
+      "reader_counts": [
+        5464,
+        8
+      ],
+      "without_note": [
+        "unknown",
+        "unknown"
+      ],
+      "evidence_note": "readme-measurements.md"
+    },
+    "cal-lookahead": {
+      "commit": "937bc1f8b27057bfb53e69e063a33f330662162d",
+      "bytes": 3294,
+      "headings": 8,
+      "baseline_reconcile": true,
+      "revised_reconcile": true,
+      "guide_title": "Glance ahead offline",
+      "question_id": "Q2",
+      "reader_counts": [
+        3294,
+        8
+      ],
+      "without_note": [
+        "unknown",
+        "unknown"
+      ],
+      "evidence_note": "readme-scan.md"
+    },
+    "copy-path": {
+      "commit": "756ab7f71b74feb78a3d7585eb6cf35e43773ccc",
+      "bytes": 2122,
+      "headings": 5,
+      "baseline_reconcile": true,
+      "revised_reconcile": true,
+      "guide_title": "Copy a folder offline",
+      "question_id": "Q2",
+      "reader_counts": [
+        2122,
+        5
+      ],
+      "without_note": [
+        "unknown",
+        "unknown"
+      ],
+      "evidence_note": "readme-scan.md"
+    },
+    "gridalert": {
+      "commit": "5a900a4ed21ebbec0c8974ab40cc24412fc79d43",
+      "bytes": 10503,
+      "headings": 9,
+      "baseline_reconcile": true,
+      "revised_reconcile": true,
+      "guide_title": "Read the map offline",
+      "question_id": "Q2",
+      "reader_counts": [
+        10503,
+        9
+      ],
+      "without_note": [
+        "unknown",
+        "unknown"
+      ],
+      "evidence_note": "readme-scan.md"
+    },
+    "kindle-weather": {
+      "commit": "579fbe991008c4a72163282114d019d52f6bb179",
+      "bytes": 5163,
+      "headings": 10,
+      "baseline_reconcile": true,
+      "revised_reconcile": true,
+      "guide_title": "Set a location offline",
+      "question_id": "Q2",
+      "reader_counts": [
+        5163,
+        10
+      ],
+      "without_note": [
+        "unknown",
+        "unknown"
+      ],
+      "evidence_note": "readme-measurements.md"
+    },
+    "lightning-updater": {
+      "commit": "ea238a388dacf0506576dc5a2d6d05bc888cf649",
+      "bytes": 6484,
+      "headings": 6,
+      "baseline_reconcile": false,
+      "revised_reconcile": true,
+      "guide_title": "Read the version offline",
+      "question_id": "Q3",
+      "reader_counts": [
+        6484,
+        6
+      ],
+      "without_note": [
+        "unknown",
+        "unknown"
+      ],
+      "evidence_note": "readme-scan.md"
+    },
+    "shipshape": {
+      "commit": "bc9a728b8ddb77edf21af3a7ff1c610924ade317",
+      "bytes": 9668,
+      "headings": 5,
+      "baseline_reconcile": false,
+      "revised_reconcile": true,
+      "guide_title": "Review a finding offline",
+      "question_id": "Q2",
+      "reader_counts": [
+        9668,
+        5
+      ],
+      "without_note": [
+        "unknown",
+        "unknown"
+      ],
+      "evidence_note": "readme-scan.md"
+    },
+    "t3-agent-ensemble": {
+      "commit": "a90a25ee5a34056f33950e1a3b2308bddb213234",
+      "bytes": 5438,
+      "headings": 5,
+      "baseline_reconcile": false,
+      "revised_reconcile": true,
+      "guide_title": "Review a plan offline",
+      "question_id": "Q5",
+      "reader_counts": [
+        5438,
+        5
+      ],
+      "without_note": [
+        "unknown",
+        "unknown"
+      ],
+      "evidence_note": "readme-scan.md"
+    },
+    "times-table-diary": {
+      "commit": "19751fc72179b6969452792eb8f58fe20226fdf9",
+      "bytes": 16176,
+      "headings": 11,
+      "baseline_reconcile": true,
+      "revised_reconcile": true,
+      "guide_title": "Start the day offline",
+      "question_id": "Q2",
+      "reader_counts": [
+        16176,
+        11
+      ],
+      "without_note": [
+        "unknown",
+        "unknown"
+      ],
+      "evidence_note": "readme-scan.md"
+    }
+  },
+  "summary": {
+    "projects": 10,
+    "first_pass": 7,
+    "revised_pass": 10,
+    "independent_sessions": 50,
+    "writer_snapshots": 30,
+    "measurements": 20,
+    "unknown": 20,
+    "injected_faults": 80
+  }
+}

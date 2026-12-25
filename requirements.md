@@ -1,6 +1,6 @@
 ---
 type: Project Requirements
-x-opm-last-issued-id: R9
+x-opm-last-issued-id: R10
 title: Open Project Memory requirements
 description: Scope and constraints for the reusable instructions.
 ---
@@ -38,3 +38,7 @@ Repeat [R4](#r4) in independent Codex sessions. Fix failures and rerun the check
 ## R9
 
 Publish Open Project Memory in a new public GitHub repository and at todd.sh/projectmemory. Explain the handoff problem, the four original files and how Google’s Open Knowledge Format gave them more structure.
+
+## R10
+
+Repeat the [R8](#r8) handoff test across ten additional public projects belonging to the user. Proactively repair issues, retest and update Open Project Memory and its published results.

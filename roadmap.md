@@ -10,4 +10,6 @@ The [CLI](README.md) initializes projects, checks records and reconciles handoff
 
 The [project overview](https://todd.sh/projectmemory) and [GitHub guide](https://github.com/toddsherman/open-project-memory) explain the workflow for [R9](requirements.md#r9). The [release](https://github.com/toddsherman/open-project-memory/releases/latest) includes the portable command and Python packages.
 
+The [public project evaluation](knowledge/public-projects.md) covers [R10](requirements.md#r10). The checker recognizes existing priority sections and direct recommendations. The build replaces the portable command only after it has checked the completed archive.
+
 No additional work is scheduled.
