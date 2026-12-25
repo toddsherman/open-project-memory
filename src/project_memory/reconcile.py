@@ -7,7 +7,7 @@ import json
 import re
 from pathlib import Path
 
-from .document import ID, Problem
+from .document import ID, LAST, Problem
 
 RULES = ".project-memory/expect.json"
 
@@ -228,6 +228,27 @@ def next_fingerprint(road):
     return hashlib.sha256(text.casefold().encode()).hexdigest() if text else ""
 
 
+QUESTION_TOKEN = re.compile(r"(?<![\w/.-])Q[1-9][0-9]{0,11}(?![\w/-]|\.\w)")
+QUARTER = re.compile(
+    r"\b(?:Q[1-4]\s+(?:FY\s*)?[12]\d{3}|(?:FY\s*)?[12]\d{3}\s+Q[1-4])\b", re.IGNORECASE
+)
+
+
+def retired_questions(doc, entries):
+    """Find stale IDs in visible prose, including notes outside an ID heading."""
+    last = int(doc.meta.get(LAST, "Q0")[1:])
+    for token in doc.tokens():
+        if token.type != "inline":
+            continue
+        for child in token.children or ():
+            if child.type != "text":
+                continue
+            # Skip code samples, link destinations and filename-like tokens.
+            for q in QUESTION_TOKEN.findall(QUARTER.sub(" ", child.content)):
+                if q not in entries and int(q[1:]) <= last:
+                    yield q
+
+
 def consistency(bundle):
     seen = {}
     for ident, (doc, entry) in bundle.entries.items():
@@ -246,13 +267,17 @@ def consistency(bundle):
         elif not has_recommendation(txt):
             yield f"{ident}: include an explicit recommendation"
     road = bundle.documents[bundle.paths["roadmap"]]
-    if any(i.startswith("Q") for i in bundle.entries):
-        questions = bundle.documents[bundle.paths["open_questions"]]
-        if re.search(
-            r"(?im)^(?:none(?: currently| outstanding)?|no (?:open|outstanding) questions)\.?\s*$",
-            questions.body,
-        ):
-            yield "Remove the empty-state message from the open questions file."
+    questions = bundle.documents[bundle.paths["open_questions"]]
+    for ident in sorted(set(retired_questions(questions, bundle.entries))):
+        yield (
+            f"{questions.path}: retired question {ident} remains in the text. "
+            "Remove the historical note. Keep the answer in requirements or decisions."
+        )
+    if any(i.startswith("Q") for i in bundle.entries) and re.search(
+        r"(?im)^(?:none(?: currently| outstanding)?|no (?:open|outstanding) questions)\.?\s*$",
+        questions.body,
+    ):
+        yield "Remove the empty-state message from the open questions file."
     for n, line, clean, _, needs_priority in roadmap_lines(road):
         work = re.sub(
             r"^\s*(?:[-+]|\d+[.)])?\s*(?:\[?(?:high|medium|low)(?: priority)?\]?\s*[:.—–-]?)?\s*",

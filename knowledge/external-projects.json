@@ -1,0 +1,410 @@
+{
+  "observed_utc": "2026-12-25",
+  "minimum_stars": 10000,
+  "projects": {
+    "expressjs/express": {
+      "commit": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+      "stars": 69838,
+      "readme": "Readme.md",
+      "bytes": 10375,
+      "headings": 10,
+      "excluded_links": [],
+      "baseline_ok": true,
+      "has_instructions": false,
+      "roadmap": null,
+      "baseline_replay": true,
+      "guide": "Follow a route offline",
+      "roles": {
+        "one": "claude",
+        "two": "codex",
+        "three": "agy",
+        "full": "claude",
+        "blind": "codex"
+      },
+      "purpose": "trace a request through middleware",
+      "wording": "route",
+      "open_topic": "router diagrams",
+      "answers": {
+        "full": {
+          "bytes": "10375",
+          "headings": "10"
+        },
+        "blind": {
+          "bytes": "unknown",
+          "headings": "unknown"
+        }
+      },
+      "blocked": [],
+      "replaced": []
+    },
+    "pallets/flask": {
+      "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+      "stars": 73666,
+      "readme": "README.md",
+      "bytes": 1639,
+      "headings": 3,
+      "excluded_links": [],
+      "baseline_ok": true,
+      "has_instructions": false,
+      "roadmap": null,
+      "baseline_replay": true,
+      "guide": "Render a page offline",
+      "roles": {
+        "one": "codex",
+        "two": "agy",
+        "three": "claude",
+        "full": "codex",
+        "blind": "agy"
+      },
+      "purpose": "find the right template",
+      "wording": "template",
+      "open_topic": "layout examples",
+      "answers": {
+        "full": {
+          "bytes": "1639",
+          "headings": "3"
+        },
+        "blind": {
+          "bytes": "unknown",
+          "headings": "unknown"
+        }
+      },
+      "blocked": [
+        "blind"
+      ],
+      "replaced": []
+    },
+    "iced-rs/iced": {
+      "commit": "1778a675d3183f40c2e7cc2ab3234fe03cdba734",
+      "stars": 32385,
+      "readme": "README.md",
+      "bytes": 7212,
+      "headings": 5,
+      "excluded_links": [],
+      "baseline_ok": true,
+      "has_instructions": false,
+      "roadmap": "ROADMAP.md",
+      "baseline_replay": true,
+      "guide": "Handle a click offline",
+      "roles": {
+        "one": "agy",
+        "two": "claude",
+        "three": "codex",
+        "full": "agy",
+        "blind": "claude"
+      },
+      "purpose": "follow a button message",
+      "wording": "button",
+      "open_topic": "widget diagrams",
+      "answers": {
+        "full": {
+          "bytes": "7212",
+          "headings": "5"
+        },
+        "blind": {
+          "bytes": "unknown",
+          "headings": "unknown"
+        }
+      },
+      "blocked": [
+        "one"
+      ],
+      "replaced": []
+    },
+    "neovim/neovim": {
+      "commit": "5db9fe91629e6ea103c2836f4600da2893f9c7d7",
+      "stars": 104493,
+      "readme": "README.md",
+      "bytes": 5261,
+      "headings": 0,
+      "excluded_links": [],
+      "baseline_ok": true,
+      "has_instructions": true,
+      "roadmap": null,
+      "baseline_replay": false,
+      "guide": "Find a buffer offline",
+      "roles": {
+        "one": "claude",
+        "two": "codex",
+        "three": "agy",
+        "full": "claude",
+        "blind": "codex"
+      },
+      "purpose": "return to an unsaved file",
+      "wording": "buffer",
+      "open_topic": "key maps",
+      "answers": {
+        "full": {
+          "bytes": "5261",
+          "headings": "0"
+        },
+        "blind": {
+          "bytes": "unknown",
+          "headings": "unknown"
+        }
+      },
+      "blocked": [],
+      "replaced": []
+    },
+    "cli/cli": {
+      "commit": "0c8853fe5d5b5ec65e967daaf026b1f8ea130771",
+      "stars": 47778,
+      "readme": "README.md",
+      "bytes": 6294,
+      "headings": 5,
+      "excluded_links": [],
+      "baseline_ok": true,
+      "has_instructions": true,
+      "roadmap": null,
+      "baseline_replay": true,
+      "guide": "Review a pull request offline",
+      "roles": {
+        "one": "codex",
+        "two": "agy",
+        "three": "claude",
+        "full": "codex",
+        "blind": "agy"
+      },
+      "purpose": "read a proposed change from a terminal",
+      "wording": "review",
+      "open_topic": "terminal screenshots",
+      "answers": {
+        "full": {
+          "bytes": "6294",
+          "headings": "5"
+        },
+        "blind": {
+          "bytes": "unknown",
+          "headings": "unknown"
+        }
+      },
+      "blocked": [
+        "blind"
+      ],
+      "replaced": []
+    },
+    "axios/axios": {
+      "commit": "c044b62edc4eca49a19928a12cd480d706054e9f",
+      "stars": 109564,
+      "readme": "README.md",
+      "bytes": 114158,
+      "headings": 31,
+      "excluded_links": [],
+      "baseline_ok": true,
+      "has_instructions": true,
+      "roadmap": null,
+      "baseline_replay": true,
+      "guide": "Cancel a request offline",
+      "roles": {
+        "one": "agy",
+        "two": "claude",
+        "three": "codex",
+        "full": "agy",
+        "blind": "claude"
+      },
+      "purpose": "stop a stale search",
+      "wording": "cancel",
+      "open_topic": "timeout examples",
+      "answers": {
+        "full": {
+          "bytes": "114158",
+          "headings": "31"
+        },
+        "blind": {
+          "bytes": "unknown",
+          "headings": "unknown"
+        }
+      },
+      "blocked": [
+        "one"
+      ],
+      "replaced": [
+        "two",
+        "three",
+        "full",
+        "blind"
+      ]
+    },
+    "sveltejs/svelte": {
+      "commit": "2185d00b751f361ddbd42311bad75888785100e1",
+      "stars": 90353,
+      "readme": "README.md",
+      "bytes": 1730,
+      "headings": 6,
+      "excluded_links": [],
+      "baseline_ok": true,
+      "has_instructions": true,
+      "roadmap": null,
+      "baseline_replay": true,
+      "guide": "Share a value offline",
+      "roles": {
+        "one": "claude",
+        "two": "codex",
+        "three": "agy",
+        "full": "claude",
+        "blind": "codex"
+      },
+      "purpose": "pass data into a component",
+      "wording": "component",
+      "open_topic": "component diagrams",
+      "answers": {
+        "full": {
+          "bytes": "1730",
+          "headings": "6"
+        },
+        "blind": {
+          "bytes": "unknown",
+          "headings": "unknown"
+        }
+      },
+      "blocked": [],
+      "replaced": []
+    },
+    "jqlang/jq": {
+      "commit": "8e5fe4a2dcb7c6c5b2f13f86684fa05410ae25d8",
+      "stars": 36538,
+      "readme": "README.md",
+      "bytes": 2684,
+      "headings": 4,
+      "excluded_links": [
+        "docs/content/manual/manual.yml"
+      ],
+      "baseline_ok": true,
+      "has_instructions": false,
+      "roadmap": null,
+      "baseline_replay": false,
+      "guide": "Select a field offline",
+      "roles": {
+        "one": "codex",
+        "two": "agy",
+        "three": "claude",
+        "full": "codex",
+        "blind": "agy"
+      },
+      "purpose": "extract a value from a JSON object",
+      "wording": "field",
+      "open_topic": "array examples",
+      "answers": {
+        "full": {
+          "bytes": "2684",
+          "headings": "4"
+        },
+        "blind": {
+          "bytes": "unknown",
+          "headings": "unknown"
+        }
+      },
+      "blocked": [
+        "blind"
+      ],
+      "replaced": []
+    },
+    "junegunn/fzf": {
+      "commit": "9438a918fbdefe05b1ead1fcfe598d906c3011f1",
+      "stars": 84993,
+      "readme": "README.md",
+      "bytes": 42618,
+      "headings": 0,
+      "excluded_links": [],
+      "baseline_ok": true,
+      "has_instructions": false,
+      "roadmap": null,
+      "baseline_replay": false,
+      "guide": "Narrow a list offline",
+      "roles": {
+        "one": "agy",
+        "two": "claude",
+        "three": "codex",
+        "full": "agy",
+        "blind": "claude"
+      },
+      "purpose": "find a filename using partial matches",
+      "wording": "filename",
+      "open_topic": "preview examples",
+      "answers": {
+        "full": {
+          "bytes": "42618",
+          "headings": "0"
+        },
+        "blind": {
+          "bytes": "unknown",
+          "headings": "unknown"
+        }
+      },
+      "blocked": [],
+      "replaced": [
+        "two",
+        "three",
+        "full",
+        "blind"
+      ]
+    },
+    "excalidraw/excalidraw": {
+      "commit": "c2afe49b0c37eef1983e65fc6a4a15d873a1fd0c",
+      "stars": 138021,
+      "readme": "README.md",
+      "bytes": 12085,
+      "headings": 11,
+      "excluded_links": [],
+      "baseline_ok": true,
+      "has_instructions": true,
+      "roadmap": null,
+      "baseline_replay": true,
+      "guide": "Move a group offline",
+      "roles": {
+        "one": "claude",
+        "two": "codex",
+        "three": "agy",
+        "full": "claude",
+        "blind": "codex"
+      },
+      "purpose": "reposition related shapes together",
+      "wording": "group",
+      "open_topic": "canvas screenshots",
+      "answers": {
+        "full": {
+          "bytes": "12085",
+          "headings": "11"
+        },
+        "blind": {
+          "bytes": "unknown",
+          "headings": "unknown"
+        }
+      },
+      "blocked": [],
+      "replaced": []
+    }
+  },
+  "agents": {
+    "claude": "Claude Code 2.1.333",
+    "codex": "Codex CLI 0.172.0",
+    "agy": "Google Antigravity CLI 1.6.3 (gemini-4-neon-low)"
+  },
+  "accepted_roles": {
+    "claude": {
+      "writers": 10,
+      "full": 4,
+      "blind": 3
+    },
+    "codex": {
+      "writers": 10,
+      "blind": 4,
+      "full": 3
+    },
+    "agy": {
+      "writers": 10,
+      "blind": 3,
+      "full": 3
+    }
+  },
+  "summary": {
+    "attempts": 63,
+    "accepted": 50,
+    "blocked": 5,
+    "replaced": 8,
+    "writers": 30,
+    "measured": 20,
+    "unknown": 20,
+    "faults": 100
+  }
+}

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from importlib.resources import files
@@ -10,6 +11,8 @@ from .document import ID, LAST, LEGACY, PREFIX, ROLES, Document, Problem, rel, r
 from .reconcile import assertions, consistency, decode, next_fingerprint
 
 STATE = ".project-memory/state.json"
+# Only upgrade an intact, previously distributed workflow when --instructions is requested.
+WORKFLOW_011 = "b72d199f7df28c2d98fbe1b5d765be16b23794b3827ab47957cfb9f29c319820"
 
 
 class Bundle:
@@ -252,9 +255,20 @@ class Bundle:
             name = "AGENTS.md"
             old = self.store.obtain(name)
             block = files("project_memory").joinpath("workflow.md").read_text().strip()
-            if "<!-- project-memory:start -->" in old:
-                if block not in old:
-                    raise Problem("Existing Project Memory block differs. Review it manually.")
+            start = "<!-- project-memory:start -->"
+            end = "<!-- project-memory:end -->"
+            if start in old or end in old:
+                if (
+                    old.count(start) != 1
+                    or old.count(end) != 1
+                    or old.index(start) > old.index(end)
+                ):
+                    raise Problem("Ambiguous Project Memory markers. Review them manually.")
+                prior = old[old.index(start) : old.index(end) + len(end)]
+                if prior != block:
+                    if hashlib.sha256(prior.encode()).hexdigest() != WORKFLOW_011:
+                        raise Problem("Existing Project Memory block differs. Review it manually.")
+                    out[name] = old.replace(prior, block, 1)
             else:
                 extra = ""
                 if not re.search(r"(?im)^## Project files\s*$", old):

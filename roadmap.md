@@ -12,4 +12,6 @@ The [project overview](https://todd.sh/projectmemory) and [GitHub guide](https:/
 
 The [public project evaluation](knowledge/public-projects.md) covers [R10](requirements.md#r10). The checker recognizes existing priority sections and direct recommendations. The build replaces the portable command only after it has checked the completed archive.
 
+The [cross-agent evaluation](knowledge/external-projects.md) covers [R11](requirements.md#r11). The checker flags retired question IDs left in prose. The installer recognizes the unchanged v0.1.1 workflow and preserves project-specific instructions on upgrade.
+
 No additional work is scheduled.

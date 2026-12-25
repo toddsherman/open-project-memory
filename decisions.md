@@ -2,7 +2,7 @@
 type: Project Decisions
 title: Open Project Memory decisions
 description: How the instructions connect the four core files with OKF.
-x-opm-last-issued-id: D10
+x-opm-last-issued-id: D12
 ---
 
 # Decisions
@@ -46,3 +46,11 @@ For [R9](requirements.md#r9), the AI chose the repository name open-project-memo
 ## D10
 
 For [R10](requirements.md#r10), the AI chose pinned public snapshots in disposable directories. Compare the released command with the revised command on the same commits, leaving the ten original repositories unchanged. A sweep of the live checkouts would mix private changes into the test. See the [ten-project evaluation](knowledge/public-projects.md).
+
+## D11
+
+For [R11](requirements.md#r11) the AI selected public non-forks with at least 10,000 stars and distinct owners. Rotate three agent CLIs through separate documentation-only workspaces. A controlled wrapper runs the same lifecycle checks for each agent so the test can compare handoffs without requiring third-party scripts, plugins or write access to the source repositories. See the [cross-agent experiment](knowledge/external-projects.md).
+
+## D12
+
+For [R11](requirements.md#r11) the AI chose to check visible question IDs in the open questions file against the active entries and last issued number. Looking only at headings missed text copied across two handoffs. The check flags the identifier for review and leaves edits to the writer because a bare label can have another meaning.

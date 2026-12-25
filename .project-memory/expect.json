@@ -62,6 +62,42 @@
       "source": "knowledge/public-projects.json",
       "pointer": "/summary/injected_faults",
       "contains": "All {value} cases passed"
+    },
+    {
+      "target": "knowledge/external-projects.md",
+      "source": "knowledge/external-projects.json",
+      "pointer": "/summary/attempts",
+      "contains": "{value} attempts"
+    },
+    {
+      "target": "knowledge/external-projects.md",
+      "source": "knowledge/external-projects.json",
+      "pointer": "/summary/accepted",
+      "contains": "{value} accepted sessions"
+    },
+    {
+      "target": "knowledge/external-projects.md",
+      "source": "knowledge/external-projects.json",
+      "pointer": "/summary/writers",
+      "contains": "{value} accepted writer snapshots"
+    },
+    {
+      "target": "knowledge/external-projects.md",
+      "source": "knowledge/external-projects.json",
+      "pointer": "/summary/measured",
+      "contains": "all {value} measurements"
+    },
+    {
+      "target": "knowledge/external-projects.md",
+      "source": "knowledge/external-projects.json",
+      "pointer": "/summary/unknown",
+      "contains": "{value} unknown values"
+    },
+    {
+      "target": "knowledge/external-projects.md",
+      "source": "knowledge/external-projects.json",
+      "pointer": "/summary/faults",
+      "contains": "All {value} deliberate faults"
     }
   ]
 }

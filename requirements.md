@@ -1,6 +1,6 @@
 ---
 type: Project Requirements
-x-opm-last-issued-id: R10
+x-opm-last-issued-id: R11
 title: Open Project Memory requirements
 description: Scope and constraints for the reusable instructions.
 ---
@@ -42,3 +42,7 @@ Publish Open Project Memory in a new public GitHub repository and at todd.sh/pro
 ## R10
 
 Repeat the [R8](#r8) handoff test across ten additional public projects belonging to the user. Proactively repair issues, retest and update Open Project Memory and its published results.
+
+## R11
+
+Repeat the handoff evaluation on ten popular public GitHub projects owned by others using different coding agents. Fix and retest failures and update the public GitHub repository and todd.sh.

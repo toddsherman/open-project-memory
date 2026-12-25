@@ -17,7 +17,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(
         prog="project-memory", description="Maintain a per-project OKF handoff"
     )
-    parser.add_argument("--version", action="version", version="%(prog)s 0.1.1")
+    parser.add_argument("--version", action="version", version="%(prog)s 0.1.2")
     commands = parser.add_subparsers(dest="cmd", required=True)
     for name, help in {
         "init": "Initialize or migrate existing files in place",
@@ -41,7 +41,9 @@ def main(argv=None):
             c.add_argument("--title")
             c.add_argument("--description")
             c.add_argument(
-                "--instructions", action="store_true", help="Append the workflow to AGENTS.md once"
+                "--instructions",
+                action="store_true",
+                help="Install or refresh the stock workflow in AGENTS.md",
             )
         if name == "finish":
             c.add_argument(

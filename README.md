@@ -43,7 +43,7 @@ python3 project-memory reconcile "/path/to/project"
 
 For use across projects, clone this repository and install the CLI from the source folder with `uv tool install .` or `pipx install .`. Alternatively, copy the downloaded archive into the target project’s root, run `chmod +x project-memory` and invoke it as `./project-memory`. From a source checkout, use `uv run project-memory`. No service, API key, or AI model is needed to run the checks.
 
-`--instructions` adds the [project rules](AGENTS.md) and CLI workflow to the target's `AGENTS.md`. Existing instructions are preserved. When a Project files section already exists, only the workflow is appended. Review any existing rules for compatibility. Omit this flag for documentation-only setup. The tool never edits global agent settings. Agents that read the workflow are instructed to run the commands. A shell or CI job can enforce them separately.
+`--instructions` adds the [project rules](AGENTS.md) and CLI workflow to the target's `AGENTS.md`. Project-specific instructions are preserved. To upgrade from v0.1.1, use the same preview and setup commands. Only an unchanged, marked workflow block is eligible for automatic replacement. If you edited the block, compare it with the [current workflow](src/project_memory/workflow.md) and merge it manually. When a Project files section already exists, only the workflow is appended. Review any existing rules for compatibility. Omit this flag for documentation-only setup. The tool never edits global agent settings. Agents that read the workflow are instructed to run the commands. A shell or CI job can enforce them separately.
 
 ## A working session
 
@@ -107,6 +107,10 @@ On ambiguous files, broken links or unsupported data, correct the source and rer
 ## Testing on existing projects
 
 I tried the workflow on [ten more public projects](knowledge/public-projects.md). The first release could set up all ten, but its consistency checks rejected three. In one case it asked me to prioritize six things I had explicitly put under “Not planned.” The updated checker accepts all ten and catches the eight deliberately introduced errors in each. The report includes pinned commits, handoff results, limitations and a [repeatable local test](scripts/check_public.py).
+
+Then I rotated Claude Code, Codex and Google Antigravity through [ten popular projects maintained by others](knowledge/external-projects.md). In Axios and fzf, an agent removed a question heading but left a sentence about the answer. The next agent kept it. The checker now flags retired question IDs in the text of the open questions file. The [report](knowledge/external-projects.md#replay-the-checks) covers 63 attempts, 50 accepted sessions and 100 deliberate errors.
+
+One practical lesson for automated handoffs is to check what changed. A tool can report success after a blocked command. When an agent has file access but no shell, point it to the project files, run the checks from a trusted wrapper and use `reconcile --expect` to confirm the requested edit. Check that readers supplied an answer, too. A missing measurement is unknown, even when zero would be plausible.
 
 ## Development
 

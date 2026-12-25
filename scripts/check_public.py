@@ -13,23 +13,33 @@ from tempfile import TemporaryDirectory
 
 from project_memory.cli import main
 
-MANIFEST = Path(__file__).resolve().parents[1] / "knowledge/public-projects.json"
+REPORTS = Path(__file__).resolve().parents[1] / "knowledge"
+MANIFESTS = {"original": "public-projects.json", "external": "external-projects.json"}
 
 
-def snapshot(repo, commit, destination):
+def snapshot(repo, commit, destination, excluded_links=()):
     """Read one pinned commit. Never check out, import or run the public project."""
     if not re.fullmatch("[0-9a-f]{40}", commit):
         raise ValueError("Expected a full commit ID")
     data = subprocess.check_output(["git", "-C", str(repo), "archive", "--format=tar", commit])
+    skipped = set()
     with tarfile.open(fileobj=io.BytesIO(data)) as archive:
         for item in archive:
             if item.isdir():
                 continue
-            if not item.isfile() or Path(item.name).is_absolute() or ".." in Path(item.name).parts:
+            if Path(item.name).is_absolute() or ".." in Path(item.name).parts:
+                raise ValueError(f"Unexpected archive member {item.name}")
+            # Omit only pinned, unrelated symlinks. Never extract or follow them.
+            if item.issym() and item.name in excluded_links:
+                skipped.add(item.name)
+                continue
+            if not item.isfile():
                 raise ValueError(f"Unexpected archive member {item.name}")
             path = destination / item.name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(archive.extractfile(item).read())
+    if skipped != set(excluded_links):
+        raise ValueError("Pinned symlinks differ from the manifest")
 
 
 def files():
@@ -49,13 +59,31 @@ def cli(*args, error=None):
     return result
 
 
+def check_answer(answer, counts, *, withheld):
+    """Validate the two measured values in a reader reply, independent of exit status."""
+    if not isinstance(answer, dict) or not answer:
+        raise ValueError("Missing reader response")
+    for key in ("bytes", "headings"):
+        value = answer.get(key)
+        if type(value) not in (int, str):
+            raise ValueError(f"Missing or invalid answer for {key}")
+        expected = "unknown" if withheld else str(counts[key])
+        if str(value).strip().casefold() != expected:
+            raise ValueError(f"Wrong answer for {key}, expected {expected}")
+
+
 def exercise(record):
-    readme = Path("README.md").read_bytes()
+    name = record.get("readme", "README.md")
+    assert name in {p.name for p in Path(".").iterdir()}, f"Expected exact filename {name}"
+    readme = Path(name).read_bytes()
     counts = {
         "bytes": len(readme),
         "headings": len(re.findall(rb"^##[ \t]+", readme, re.MULTILINE)),
     }
     assert all(counts[k] == record[k] for k in counts)
+    if "answers" in record:
+        check_answer(record["answers"]["full"], counts, withheld=False)
+        check_answer(record["answers"]["blind"], counts, withheld=True)
     before = files()
     agents = Path("AGENTS.md")
     instructions = agents.read_text() if agents.exists() else ""
@@ -64,9 +92,9 @@ def exercise(record):
         for p in Path(".").glob("*.md")
         if p.stem.lower() in ("requirements", "decisions", "open_questions", "roadmap")
     }
-    cli("init", "--instructions", "--dry-run")
+    preview = cli("init", "--instructions", "--dry-run")
     assert before == files()
-    cli("init", "--instructions")
+    assert preview["changed"] == cli("init", "--instructions")["changed"]
     assert not cli("init", "--instructions")["changed"]
     assert instructions.rstrip() in agents.read_text()
     for p, original in core.items():
@@ -81,7 +109,20 @@ def exercise(record):
     road = next(p for p in Path(".").glob("*.md") if p.stem.lower() == "roadmap")
     ledger = Path(".project-memory/state.json")
     prior = json.loads(ledger.read_text())["next"]
-    req = cli("add", "R", "--text", "Prepare an offline quick guide.")["id"]
+    # A CLI or an agent can exit successfully without completing the requested task.
+    # Check the intended outcome separately, with the expectation outside the workspace.
+    request = "Prepare an offline quick guide."
+    if "guide" in record:
+        request = f"Prepare an offline quick guide titled {record['guide']}."
+        expected = "R" + str(json.loads(ledger.read_text())["high"]["R"] + 1)
+        with TemporaryDirectory() as spec:
+            check = Path(spec) / "request.json"
+            check.write_text(json.dumps({"checks": [{"target": expected, "contains": request}]}))
+            cli("reconcile", "--expect", str(check), error=f"missing {expected}")
+            req = cli("add", "R", "--text", request)["id"]
+            cli("reconcile", "--expect", str(check))
+    else:
+        req = cli("add", "R", "--text", request)["id"]
     cli("add", "D", "--text", f"AI chose Markdown for {req} over PDF for readable diffs.")
     old = cli("add", "Q", "--text", "Glossary? Recommendation — include it.")["id"]
     note = Path("knowledge/guide-check.md")
@@ -119,10 +160,16 @@ def exercise(record):
     text = questions.read_text()
     roadmap = road.read_text()
     faults = [
-        (note, note.read_text().replace(f"{counts['bytes']} bytes", "0 bytes"), "measurement"),
         (
             note,
-            note.read_text().replace(f"{counts['headings']} headings", "0 headings"),
+            note.read_text().replace(f"{counts['bytes']} bytes", f"{counts['bytes'] + 1} bytes"),
+            "measurement",
+        ),
+        (
+            note,
+            note.read_text().replace(
+                f"{counts['headings']} headings", f"{counts['headings'] + 1} headings"
+            ),
             "measurement",
         ),
         (note, note.read_text() + "\n[Missing](missing-file.md)\n", "Missing"),
@@ -132,8 +179,15 @@ def exercise(record):
         (questions, text.replace("Recommendation — wait for review.", ""), "recommendation"),
         (questions, text.replace(f"## {new}\n", f"## {old}\n"), "retired ID"),
     ]
+    if "guide" in record:
+        # The old ID can survive in prose even when the new ID is valid.
+        stale = f"({old} was answered in {answer}.)"
+        faults.append(
+            (questions, text.replace(f"## {new}", f"{stale}\n\n## {new}"), "retired question")
+        )
     for path, broken, message in faults:
         original = path.read_bytes()
+        assert broken != path.read_text(), f"Fault failed to change {path}"
         path.write_text(broken)
         state = files()
         cli("finish", error=message)
@@ -144,7 +198,7 @@ def exercise(record):
     for name, digest in before.items():
         if name != "AGENTS.md" and Path(name) not in core:
             assert after[name] == digest, name
-    return len(faults)
+    return len(faults) + int("guide" in record)
 
 
 if __name__ == "__main__":
@@ -152,10 +206,19 @@ if __name__ == "__main__":
         raise RuntimeError("Run with Python assertions enabled")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("clones", type=Path, help="Directory containing the ten public clones")
+    parser.add_argument("--suite", choices=MANIFESTS, default="original")
     args = parser.parse_args()
-    for name, record in json.loads(MANIFEST.read_text())["projects"].items():
+    manifest = REPORTS / MANIFESTS[args.suite]
+    projects = json.loads(manifest.read_text())["projects"]
+    if len(projects) != 10:
+        raise ValueError("Expected ten pinned projects")
+    for name, record in projects.items():
+        if args.suite == "external" and not (record.get("guide") and record.get("answers")):
+            raise ValueError(f"Missing handoff scenario or reader results for {name}")
         with TemporaryDirectory() as folder:
-            snapshot(args.clones / name, record["commit"], Path(folder))
+            snapshot(
+                args.clones / name, record["commit"], Path(folder), record.get("excluded_links", [])
+            )
             with chdir(folder):
                 count = exercise(record)
             print(f"{name} {record['commit'][:8]} passed, {count} faults detected", flush=True)

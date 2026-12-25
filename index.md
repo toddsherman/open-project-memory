@@ -17,6 +17,7 @@ Start with the [CLI guide](README.md). The [agent instructions](AGENTS.md) expla
 
 ## Evaluation
 
+- [Three agents on ten other projects](knowledge/external-projects.md) — How Claude Code, Codex and Google Antigravity handled decisions, retired questions and missing evidence.
 - [Ten public projects](knowledge/public-projects.md) — Compatibility, handoffs with and without evidence, and reproducible fault tests.
 - [Three-turn handoff test](knowledge/handoff-test.md) — What a fresh reader recovered and which errors survived.
 - [Independent Codex handoffs](knowledge/codex-handoff.md) — Migration, changing priorities, missing evidence and corrections.
