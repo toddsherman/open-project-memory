@@ -127,3 +127,7 @@ uv build
 ```
 
 The tests include migration, question retirement, evidence comparisons, concurrent edits, rollback, the packaged command and controlled corruptions. See [the independent Codex handoff experiment](knowledge/codex-handoff.md) for the separate session test and its limits.
+
+## License
+
+Open Project Memory is available under the [MIT License](LICENSE).

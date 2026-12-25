@@ -16,4 +16,6 @@ The [cross-agent evaluation](knowledge/external-projects.md) covers [R11](requir
 
 The [guide](README.md#testing-on-existing-projects) and [article](https://todd.sh/projectmemory#different-agents) name the ten external GitHub projects for [R12](requirements.md#r12). The earlier test uses numbered cases that can be matched to local copies.
 
+The [MIT License](LICENSE) covers the repository for [R13](requirements.md#r13). Packages built from now on include it. The v0.1.3 downloads were built before it was added.
+
 No additional work is scheduled.

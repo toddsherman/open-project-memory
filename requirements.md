@@ -1,6 +1,6 @@
 ---
 type: Project Requirements
-x-opm-last-issued-id: R12
+x-opm-last-issued-id: R13
 title: Open Project Memory requirements
 description: Scope and constraints for the reusable instructions.
 ---
@@ -50,3 +50,7 @@ Repeat the handoff evaluation on ten popular public GitHub projects owned by oth
 ## R12
 
 Keep the names of my personal projects out of the Open Project Memory repository and article. Name all ten external GitHub projects tested for R11 in both places.
+
+## R13
+
+Release Open Project Memory under the MIT License.

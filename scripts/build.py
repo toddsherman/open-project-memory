@@ -31,6 +31,7 @@ with TemporaryDirectory() as stage, TemporaryDirectory(dir=target.parent) as out
             (tree / p).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(item.locate(), tree / p)
     shutil.copyfile(root / "AGENTS.md", tree / "project_memory" / "guide.md")
+    shutil.copyfile(root / "LICENSE", tree / "project_memory" / "LICENSE")
     (tree / "ruamel" / "__init__.py").touch()
     (tree / "__main__.py").write_text(
         "from project_memory.cli import main\nraise SystemExit(main())\n"
