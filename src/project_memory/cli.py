@@ -17,7 +17,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(
         prog="project-memory", description="Maintain a per-project OKF handoff"
     )
-    parser.add_argument("--version", action="version", version="%(prog)s 0.1.2")
+    parser.add_argument("--version", action="version", version="%(prog)s 0.1.3")
     commands = parser.add_subparsers(dest="cmd", required=True)
     for name, help in {
         "init": "Initialize or migrate existing files in place",

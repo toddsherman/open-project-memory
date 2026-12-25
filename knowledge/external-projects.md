@@ -6,7 +6,7 @@ description: Pinned GitHub snapshots and independent writing and reading session
 
 # Three coding agents on ten public projects
 
-Could a different agent pick up a decision I made yesterday? For [R11](../requirements.md#r11) I tested ten popular projects maintained by other people. All ten handoffs passed after repairs. The [earlier run on my projects](public-projects.md) is separate.
+Could a different agent pick up a decision I made yesterday? For [R11](../requirements.md#r11) I tested Express, Flask, iced, Neovim, GitHub CLI, Axios, Svelte, jq, fzf and Excalidraw. The [table below](#projects-and-evidence) links to the exact GitHub versions I used. All ten handoffs passed after repairs. The [earlier run on my projects](public-projects.md) is separate.
 
 On Neovim, Claude Code answered **zero** and Codex answered **unknown**. Both were right. I asked how many lines of the README started with exactly two hash marks followed by a space or tab. Only Claude Code had the note with the measurement. The same distinction held for fzf.
 

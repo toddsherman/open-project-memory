@@ -17,6 +17,26 @@ REPORTS = Path(__file__).resolve().parents[1] / "knowledge"
 MANIFESTS = {"original": "public-projects.json", "external": "external-projects.json"}
 
 
+def original_sources(clones, projects):
+    """Match local copies to numbered cases without publishing their repository names."""
+    wanted = {row["snapshot_sha256"]: case for case, row in projects.items()}
+    sources = {}
+    for repo in clones.iterdir():
+        if repo.is_symlink() or not (repo / ".git").exists():
+            continue
+        commits = subprocess.check_output(["git", "-C", str(repo), "rev-list", "--all"])
+        for commit in commits.splitlines():
+            case = wanted.get(hashlib.sha256(commit).hexdigest())
+            if case:
+                sources[case] = (repo, commit.decode("ascii"))
+    if missing := projects.keys() - sources.keys():
+        raise ValueError(
+            f"Missing local snapshots for {', '.join(sorted(missing))}. "
+            "For the public GitHub replay use --suite external."
+        )
+    return sources
+
+
 def snapshot(repo, commit, destination, excluded_links=()):
     """Read one pinned commit. Never check out, import or run the public project."""
     if not re.fullmatch("[0-9a-f]{40}", commit):
@@ -205,20 +225,25 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run with Python assertions enabled")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("clones", type=Path, help="Directory containing the ten public clones")
+    parser.add_argument("clones", type=Path, help="Parent directory of the ten local repositories")
     parser.add_argument("--suite", choices=MANIFESTS, default="original")
     args = parser.parse_args()
     manifest = REPORTS / MANIFESTS[args.suite]
     projects = json.loads(manifest.read_text())["projects"]
     if len(projects) != 10:
         raise ValueError("Expected ten pinned projects")
+    originals = original_sources(args.clones, projects) if args.suite == "original" else {}
     for name, record in projects.items():
         if args.suite == "external" and not (record.get("guide") and record.get("answers")):
             raise ValueError(f"Missing handoff scenario or reader results for {name}")
+        if args.suite == "original":
+            repo, commit = originals[name]
+            label = name
+        else:
+            repo, commit = args.clones / name, record["commit"]
+            label = f"{name} {commit[:8]}"
         with TemporaryDirectory() as folder:
-            snapshot(
-                args.clones / name, record["commit"], Path(folder), record.get("excluded_links", [])
-            )
+            snapshot(repo, commit, Path(folder), record.get("excluded_links", []))
             with chdir(folder):
                 count = exercise(record)
-            print(f"{name} {record['commit'][:8]} passed, {count} faults detected", flush=True)
+            print(f"{label} passed, {count} faults detected", flush=True)

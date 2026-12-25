@@ -1,7 +1,7 @@
 {
   "projects": {
-    "agent-ledger": {
-      "commit": "f1f478a40484a3173746e35bb284719c29b5a6f8",
+    "case-01": {
+      "snapshot_sha256": "5f2a7af140cd6c71cd8c2ba6ba6802097fb263e90a9c508065c0960bd3a3221c",
       "bytes": 9360,
       "headings": 7,
       "baseline_reconcile": true,
@@ -18,8 +18,8 @@
       ],
       "evidence_note": "readme-measurements.md"
     },
-    "bookshelf": {
-      "commit": "119b7f8d83e50b550d9f734807ff87a33f2db4f4",
+    "case-02": {
+      "snapshot_sha256": "8960baa21573a580da9def755c3fab9b5a729231e4c1306f7b9d862e707969c8",
       "bytes": 5464,
       "headings": 8,
       "baseline_reconcile": true,
@@ -36,8 +36,8 @@
       ],
       "evidence_note": "readme-measurements.md"
     },
-    "cal-lookahead": {
-      "commit": "937bc1f8b27057bfb53e69e063a33f330662162d",
+    "case-03": {
+      "snapshot_sha256": "01edfb9e92643bc3c702e34b8b8a2b8ccdf59a96e3bae19a6c21f0a1708cf8e3",
       "bytes": 3294,
       "headings": 8,
       "baseline_reconcile": true,
@@ -54,8 +54,8 @@
       ],
       "evidence_note": "readme-scan.md"
     },
-    "copy-path": {
-      "commit": "756ab7f71b74feb78a3d7585eb6cf35e43773ccc",
+    "case-04": {
+      "snapshot_sha256": "e040660628f2d698fe8cd89e3cea971a40e834165e27a0e259a8fe497fc45d97",
       "bytes": 2122,
       "headings": 5,
       "baseline_reconcile": true,
@@ -72,8 +72,8 @@
       ],
       "evidence_note": "readme-scan.md"
     },
-    "gridalert": {
-      "commit": "5a900a4ed21ebbec0c8974ab40cc24412fc79d43",
+    "case-05": {
+      "snapshot_sha256": "5bf2cf67186029b1c6c01c1aaa3b44b22b985837e593afadcdac4bc5e05f3aa1",
       "bytes": 10503,
       "headings": 9,
       "baseline_reconcile": true,
@@ -90,8 +90,8 @@
       ],
       "evidence_note": "readme-scan.md"
     },
-    "kindle-weather": {
-      "commit": "579fbe991008c4a72163282114d019d52f6bb179",
+    "case-06": {
+      "snapshot_sha256": "dfb756ec28ba0a518bd2e2f8a808b5e719fd4d8947359305dee31c401701f1e4",
       "bytes": 5163,
       "headings": 10,
       "baseline_reconcile": true,
@@ -108,8 +108,8 @@
       ],
       "evidence_note": "readme-measurements.md"
     },
-    "lightning-updater": {
-      "commit": "ea238a388dacf0506576dc5a2d6d05bc888cf649",
+    "case-07": {
+      "snapshot_sha256": "83d1533de0ee1b7ceea0e15800c09e301f8488409aa46127c99f712184b49bc4",
       "bytes": 6484,
       "headings": 6,
       "baseline_reconcile": false,
@@ -126,8 +126,8 @@
       ],
       "evidence_note": "readme-scan.md"
     },
-    "shipshape": {
-      "commit": "bc9a728b8ddb77edf21af3a7ff1c610924ade317",
+    "case-08": {
+      "snapshot_sha256": "e253cbc2476b3a0533da91b951c056b329ee8313c7b9a759b3af96febe867d10",
       "bytes": 9668,
       "headings": 5,
       "baseline_reconcile": false,
@@ -144,8 +144,8 @@
       ],
       "evidence_note": "readme-scan.md"
     },
-    "t3-agent-ensemble": {
-      "commit": "a90a25ee5a34056f33950e1a3b2308bddb213234",
+    "case-09": {
+      "snapshot_sha256": "a9e4d06ebaea08271bc3d4ea2ed202d9f2225c4efe74cd056031f186ae3199e3",
       "bytes": 5438,
       "headings": 5,
       "baseline_reconcile": false,
@@ -162,8 +162,8 @@
       ],
       "evidence_note": "readme-scan.md"
     },
-    "times-table-diary": {
-      "commit": "19751fc72179b6969452792eb8f58fe20226fdf9",
+    "case-10": {
+      "snapshot_sha256": "10895dd1061689be66ae357e39d12cbbf7bc29c5a3590e5977ee1e43c6e11fc8",
       "bytes": 16176,
       "headings": 11,
       "baseline_reconcile": true,

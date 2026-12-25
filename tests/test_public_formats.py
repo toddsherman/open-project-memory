@@ -1,5 +1,6 @@
 """Regression cases for patterns found in the public handoff trials."""
 
+import hashlib
 import json
 import runpy
 import shutil
@@ -117,3 +118,30 @@ def test_interrupted_packaging_never_replaces_working_tool(tmp_path, monkeypatch
         runpy.run_path(str(tmp_path / "scripts/build.py"))
     assert list(archive.parent.iterdir()) == [archive]
     assert archive.read_bytes() == b"working archive"
+
+
+def test_original_snapshots_use_case_numbers(tmp_path, monkeypatch):
+    root = Path(__file__).resolve().parents[1]
+    match = runpy.run_path(str(root / "scripts/check_public.py"))["original_sources"]
+    cases = json.loads((root / "knowledge/public-projects.json").read_text())["projects"]
+    assert set(cases) == {f"case-{i:02d}" for i in range(1, 11)}
+    assert all("commit" not in row for row in cases.values())
+    assert len({row["snapshot_sha256"] for row in cases.values()}) == 10
+
+    repo = tmp_path / "arbitrary-folder"
+    (repo / ".git").mkdir(parents=True)
+    commit = "a" * 40
+    row = {"snapshot_sha256": hashlib.sha256(commit.encode("ascii")).hexdigest()}
+    monkeypatch.setattr("subprocess.check_output", lambda *a, **k: (commit + "\n").encode())
+    assert match(tmp_path, {"case-01": row}) == {"case-01": (repo, commit)}
+    with pytest.raises(ValueError, match="Missing local snapshots for case-02") as error:
+        match(tmp_path, {"case-02": {"snapshot_sha256": "0" * 64}})
+    assert repo.name not in str(error.value)
+
+
+def test_readme_links_every_external_snapshot():
+    root = Path(__file__).resolve().parents[1]
+    projects = json.loads((root / "knowledge/external-projects.json").read_text())["projects"]
+    readme = (root / "README.md").read_text()
+    for repo, row in projects.items():
+        assert f"](https://github.com/{repo}/tree/{row['commit']})" in readme

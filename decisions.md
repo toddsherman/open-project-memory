@@ -2,7 +2,7 @@
 type: Project Decisions
 title: Open Project Memory decisions
 description: How the instructions connect the four core files with OKF.
-x-opm-last-issued-id: D12
+x-opm-last-issued-id: D13
 ---
 
 # Decisions
@@ -54,3 +54,7 @@ For [R11](requirements.md#r11) the AI selected public non-forks with at least 10
 ## D12
 
 For [R11](requirements.md#r11) the AI chose to check visible question IDs in the open questions file against the active entries and last issued number. Looking only at headings missed text copied across two handoffs. The check flags the identifier for review and leaves edits to the writer because a bare label can have another meaning.
+
+## D13
+
+For [R12](requirements.md#r12) the AI chose numbered cases and a fingerprint of each original commit ID. The runner can match local Git copies without printing their names or publishing their URLs. Dropping the first set of results would lose the evidence behind the priority and recommendation checks. Link the other ten projects to the exact commits tested.
