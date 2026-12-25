@@ -1,0 +1,13 @@
+---
+type: Project Roadmap
+title: Open Project Memory roadmap
+description: Current capabilities and planned work.
+---
+
+# Roadmap
+
+The [CLI](README.md) initializes projects, checks records and reconciles handoffs against supplied evidence. A [fresh-session test](knowledge/codex-handoff.md) covered three changes, missing evidence and repairs. The final reader recovered all 14 fields. The experiment covered one project and used source inspection for UI wiring.
+
+The [project overview](https://todd.sh/projectmemory) and [GitHub guide](https://github.com/toddsherman/open-project-memory) explain the workflow for [R9](requirements.md#r9). The [release](https://github.com/toddsherman/open-project-memory/releases/latest) includes the portable command and Python packages.
+
+No additional work is scheduled.

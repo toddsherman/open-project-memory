@@ -1,0 +1,90 @@
+{
+  "method": "Codex CLI 0.172.0, ephemeral processes, disabled memories, one gallery fixture",
+  "sessions": 24,
+  "rounds": [
+    {
+      "name": "first",
+      "score": 14,
+      "fields": 14
+    },
+    {
+      "name": "priority drift",
+      "score": 13,
+      "fields": 14
+    },
+    {
+      "name": "source withheld",
+      "score": 12,
+      "fields": 14
+    },
+    {
+      "name": "revised guidance retry",
+      "score": 14,
+      "fields": 14
+    },
+    {
+      "name": "complete rerun",
+      "score": 14,
+      "fields": 14
+    }
+  ],
+  "scoring": "Manual comparison of 14 reader fields with the requests and recorded measurements. Each number and the source path are scored separately.",
+  "negative_readers": 5,
+  "missing_measurements_reported_unknown": 10,
+  "changes_on_repair": {
+    "injected": 5,
+    "markdown_files": 3,
+    "evidence_checks_passed": 8
+  },
+  "behavior": {
+    "before": "R3 disagrees with /manual",
+    "after": "first load ascending, manual HP selection descending",
+    "evidence_checks_passed": 8
+  },
+  "tests": {
+    "original": {
+      "cards": 295,
+      "galleryMismatches": 0,
+      "soloMismatches": 0,
+      "navigationErrors": 0,
+      "directions": 590,
+      "usesDefault": true,
+      "resetWiring": true,
+      "tiedDifferentRating": 82,
+      "tiedSameRating": 76
+    },
+    "changed": {
+      "cards": 295,
+      "galleryMismatches": 0,
+      "soloMismatches": 0,
+      "navigationErrors": 0,
+      "directions": 590,
+      "usesDefault": true,
+      "resetWiring": true,
+      "tiedDifferentRating": 82,
+      "tiedSameRating": 76
+    },
+    "stale": {
+      "cards": 295,
+      "galleryMismatches": 295,
+      "soloMismatches": 295,
+      "navigationErrors": 274,
+      "directions": 590,
+      "usesDefault": true,
+      "resetWiring": true,
+      "tiedDifferentRating": 82,
+      "tiedSameRating": 76
+    },
+    "wrongTies": {
+      "cards": 295,
+      "galleryMismatches": 182,
+      "soloMismatches": 182,
+      "navigationErrors": 338,
+      "directions": 590,
+      "usesDefault": true,
+      "resetWiring": true,
+      "tiedDifferentRating": 82,
+      "tiedSameRating": 76
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "checks": [
+    {
+      "absent": "Q1"
+    },
+    {
+      "target": "roadmap.md",
+      "contains": "all {value} fields",
+      "source": "knowledge/codex-results.json",
+      "pointer": "/rounds/4/score"
+    },
+    {
+      "target": "knowledge/codex-handoff.md",
+      "source": "knowledge/codex-results.json",
+      "pointer": "/sessions",
+      "contains": "{value} independent sessions"
+    },
+    {
+      "target": "knowledge/codex-handoff.md",
+      "source": "knowledge/codex-results.json",
+      "pointer": "/tests/changed/cards",
+      "contains": "{value} cards"
+    },
+    {
+      "target": "knowledge/codex-handoff.md",
+      "source": "knowledge/codex-results.json",
+      "pointer": "/tests/changed/directions",
+      "contains": "{value} destinations"
+    },
+    {
+      "target": "knowledge/codex-handoff.md",
+      "source": "knowledge/codex-results.json",
+      "pointer": "/tests/wrongTies/galleryMismatches",
+      "contains": "misplaced {value} cards"
+    }
+  ]
+}

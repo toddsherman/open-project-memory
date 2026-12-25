@@ -1,0 +1,44 @@
+---
+type: Project Decisions
+title: Open Project Memory decisions
+description: How the instructions connect the four core files with OKF.
+x-opm-last-issued-id: D9
+---
+
+# Decisions
+
+## D1
+
+Use one OKF document per core file and link to individual entries by heading. Separate files for every ID would make the initial read longer and scatter related items. Chosen by the AI for [R1](requirements.md#r1).
+
+## D2
+
+Use a short root index and create topic notes only as useful findings emerge. A fixed directory tree would add empty sections to small projects. Chosen by the AI for [R2](requirements.md#r2).
+
+## D3
+
+For [R4](requirements.md#r4), use an isolated copy and check both the saved documents and a fresh reader’s answers against observed results. Reading the files for formatting alone would miss contradictory claims. The AI chose this approach. See the [handoff test](knowledge/handoff-test.md).
+
+## D4
+
+The AI chose a local Python CLI and a portable executable for [R5](requirements.md#r5). A hosted service would add a dependency for every project. A prompt alone left existing files unconverted in the [first experiment](knowledge/handoff-test.md).
+
+## D5
+
+For [R6](requirements.md#r6) the AI chose a small, versionable ID ledger and per-file counters. Inferring IDs from visible headings would recycle the last number after removal. The ledger stores IDs and a fingerprint of the first prioritized task.
+
+## D6
+
+For [R7](requirements.md#r7) the AI chose deterministic consistency checks and optional comparisons against independently supplied evidence. A format-only check cannot detect false numbers, and automatically rewriting the claim would conceal the disagreement.
+
+## D7
+
+For [R8](requirements.md#r8) the AI chose separate, memory-disabled Codex processes for writing and reading a disposable project. A continuation of one conversation could recover missing information from earlier messages. See the [independent handoff experiment](knowledge/codex-handoff.md).
+
+## D8
+
+The AI chose to compare a fingerprint of the first prioritized roadmap item across handoffs for [R7](requirements.md#r7). Checking only priority labels let a writer move a new task ahead of the user’s chosen next action. A deliberate change requires explicit acknowledgment. See the [priority test](knowledge/codex-handoff.md#results).
+
+## D9
+
+For [R9](requirements.md#r9), the AI chose the repository name open-project-memory to match the project title. Link the guide to the actual records and the independent handoff experiment so readers can inspect the evidence. A second example project would need separate updates.

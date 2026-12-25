@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.25,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "open-project-memory"
+version = "0.1.0"
+description = "Initialize, check and reconcile per-project Markdown handoffs"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["ruamel.yaml>=0.18.6,<0.20", "markdown-it-py>=3,<5"]
+
+[project.urls]
+Homepage = "https://todd.sh/projectmemory"
+Repository = "https://github.com/toddsherman/open-project-memory"
+
+[project.scripts]
+project-memory = "project_memory.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.9,<1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/project_memory"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.hatch.build.targets.wheel.force-include]
+"AGENTS.md" = "project_memory/guide.md"
